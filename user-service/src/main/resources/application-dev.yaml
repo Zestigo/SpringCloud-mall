@@ -1,0 +1,4 @@
+hm:
+  db:
+    host: mysql # 容器的名字
+    pw: 1212

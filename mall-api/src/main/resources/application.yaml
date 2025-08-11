@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: mall-api
+logging:
+  level:
+    com.mall: debug
+  pattern:
+    dateformat: HH:mm:ss:SSS
+  file:
+    path: "logs/${spring.application.name}"
+feign:
+  client:
+    config:
+      default:
+        loggerLevel: full

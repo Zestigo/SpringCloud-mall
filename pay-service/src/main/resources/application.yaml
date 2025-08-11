@@ -1,0 +1,12 @@
+server:
+  port: 8086
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+mall:
+  db:
+    database: mall-pay
+  swagger:
+    title: 商城支付服务接口文档
+    description: 商城支付服务接口文档
+    controllerPackage: com.mall.pay.controller

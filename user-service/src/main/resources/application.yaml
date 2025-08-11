@@ -1,0 +1,24 @@
+server:
+  port: 8085
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+mall:
+  db:
+    database: mall-user
+  swagger:
+    title: 商城用户接口文档
+    description: 商城用户接口文档
+    controllerPackage: com.mall.user.controller
+hm:
+  jwt:
+    location: classpath:mall.jks
+    alias: hmall
+    password: hmall123
+    tokenTTL: 30m
+  auth:
+    excludePaths:
+      - /search/**
+      - /users/login
+      - /items/**
+      - /hi

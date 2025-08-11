@@ -1,0 +1,16 @@
+server:
+  port: 8081
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+mall:
+  db:
+    database: mall-item
+  swagger:
+    title: 商城商品接口文档
+    description: 商城商品接口文档
+    controllerPackage: com.mall.item.controller
+eureka:
+  client:
+    service-url:
+      defaultZone: http://127.0.0.1:10086/eureka

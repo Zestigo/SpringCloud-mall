@@ -1,0 +1,14 @@
+server:
+  port: 8084
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+mall:
+  db:
+    database: mall-trade
+  swagger:
+    title: 商城交易服务接口文档
+    description: 商城交易服务接口文档
+    controllerPackage: com.mall.trade.controller
+
+

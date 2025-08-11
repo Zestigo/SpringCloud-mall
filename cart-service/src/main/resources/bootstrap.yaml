@@ -1,0 +1,41 @@
+spring:
+  # 应用相关配置
+  application:
+    # 当前微服务的名称，用于服务注册与发现等场景标识
+    name: cart-service
+  # 环境配置
+  profiles:
+    # 激活的环境配置，当前使用开发环境(dev)
+    active: dev
+  # 云服务相关配置
+  cloud:
+    # Nacos配置中心和服务发现相关配置
+    nacos:
+      # Nacos服务器的地址和端口
+      server-addr: 192.168.21.100:8848
+      # Nacos配置中心相关配置
+      config:
+        # 配置文件的格式（此处为yaml格式）
+        file-extension: yaml
+        # 共享的配置文件列表（多个服务可共用的配置）
+        shared-configs:
+          # 共享的JDBC数据库配置
+          - data-id: shared-jdbc.yaml
+          # 共享的日志配置
+          - data-id: shared-log.yaml
+          # 共享的Swagger接口文档配置
+          - data-id: shared-swagger.yaml
+          # 共享的Seata分布式事务配置
+          - data-id: shared-seata.yaml
+#        # Nacos配置中心的命名空间ID（用于配置隔离，区分不同环境或业务的配置）
+#        namespace: "14e9b03e-82b0-45bf-a166-a1218c42f62b"
+#      # Nacos服务发现相关配置
+#      discovery:
+#        # Nacos服务发现的命名空间ID（与配置中心保持一致，实现服务隔离）
+#        namespace: "14e9b03e-82b0-45bf-a166-a1218c42f62b"
+
+
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://127.0.0.1:10086/eureka

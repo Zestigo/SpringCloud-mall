@@ -1,0 +1,47 @@
+# Spring相关配置
+spring:
+  # 应用配置
+  application:
+    # 当前微服务的名称，用于服务发现、配置中心等场景标识服务
+    name: item-service
+  # 环境配置
+  profiles:
+    # 指定当前激活的环境配置（如dev开发环境、test测试环境、prod生产环境）
+    active: dev
+  # 云服务相关配置
+  cloud:
+    # Nacos配置（服务注册发现与配置中心）
+    nacos:
+      # Nacos服务端的地址和端口（用于连接Nacos服务器）
+      server-addr: 192.168.21.100:8848
+      # Nacos服务发现配置
+      discovery:
+        # 实例类型配置：true表示"临时实例"，false表示"永久实例"
+        # 临时实例：Nacos会定期检测健康状态，若不健康会被自动剔除
+        # 永久实例：即使健康检查失败也不会被剔除，需手动操作【很少用】
+        ephemeral: true # 默认值为true，即临时实例
+      # Nacos配置中心配置
+      config:
+        # 指定配置文件的格式（此处为yaml格式）
+        file-extension: yaml
+        # 共享配置列表（抽取公共配置，多个服务可共享使用）
+        shared-configs:
+          # 共享的数据库配置文件
+          - data-id: shared-jdbc.yaml
+          # 共享的日志配置文件
+          - data-id: shared-log.yaml
+          # 共享的Swagger文档配置文件
+          - data-id: shared-swagger.yaml
+          # 共享的Seata分布式事务配置文件
+          - data-id: shared-seata.yaml
+# Nacos支持服务端主动检测提供者状态：临时实例采用心跳模式，非临时实例采用主动检测模式
+# 临时实例心跳不正常会被剔除，非临时实例则不会被剔除
+# Nacos支持服务列表变更的消息推送模式，服务列表更新更及时
+# Nacos集群默认采用AP方式，但也支持CP；Eureka采用AP方式
+
+# 以下为Eureka服务注册配置（当前已注释，可能表示已改用Nacos作为服务发现组件）
+#eureka:
+#  client:
+#    service-url:
+#      # Eureka服务端的注册中心地址
+#      defaultZone: http://127.0.0.1:10086/eureka

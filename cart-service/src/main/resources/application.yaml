@@ -1,0 +1,25 @@
+server:
+  port: 8082
+#  tomcat:
+#    accept-count: 25
+#    threads:
+#      max: 25
+#    max-connections: 100
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+#  sentinel:
+#    enabled: true
+mall:
+  db:
+    database: mall-cart
+  swagger:
+    title: 商城购物车接口文档
+    description: 商城购物车接口文档
+    controllerPackage: com.mall.cart.controller
+#spring:
+#  cloud:
+#    sentinel:
+#      transport:
+#        dashboard: localhost:8090 #sentinel
+#      http-method-specify: true #把请求方式+请求路径作为簇点资源名称(以便于分别控制)
